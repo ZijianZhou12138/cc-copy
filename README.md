@@ -1,5 +1,19 @@
 # cc-copy
 
+Copy code and ready-to-use text from the Claude Code terminal.
+
+## Install
+
+With Claude Code **2.1.332 or later**, run this in your terminal:
+
+```sh
+claude plugin install cc-copy --marketplace ZijianZhou12138/cc-copy
+```
+
+Start a new Claude Code session (`claude`) to load the plugin.
+
+## Usage
+
 Claude infers from your request and the conversation when you need wording to paste elsewhere. For example, “Tell the team the meeting moved to Friday” calls for a copyable message, while “Why should I tell the team?” calls for a regular explanation. You can still ask for a specific output format.
 
 Click **Copy** on a fenced block in the Claude Code terminal to copy its contents as plain text. This works for code and for plain-text blocks, either marked `text` or enclosed in triple backticks without a language name. Indentation, tabs, blank lines and any final newline supplied by Claude Code are preserved. The border, language label and Markdown fences stay on screen.
@@ -8,7 +22,7 @@ Claude Code draws open fences normally. When a top-level fence closes, cc-copy a
 
 ## Run locally
 
-Requires Claude Code **2.1.332 or later**. Earlier terminal releases lack the required code-block hook. From the plugin directory, start an interactive session:
+From the plugin directory, start an interactive session:
 
 ```sh
 claude --plugin-dir .
