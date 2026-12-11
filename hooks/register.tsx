@@ -13,7 +13,7 @@ const copyGuidance = {
   ].join(' '),
 } as const
 
-// Code accepts tabs and LF. Keep the original string for the clipboard.
+// The terminal accepts tabs and LF. Keep the original string for the clipboard.
 function displayText(source: string) {
   return source.replace(/\r\n?/g, '\n').replace(/[\x00-\x08\x0b-\x1f\x7f-\x9f]/g, '�')
 }
@@ -57,15 +57,18 @@ export const register: Register = (on, options) => {
     }
 
     const { Box, Button, Code, Text } = $.ui.resolve(e)
-    const label = displayText(language).replace(/[\t\n]/g, ' ').slice(0, 64)
+    const label = displayText(language).replace(/[\t\n]/g, ' ').slice(0, 64) || 'text'
+    const body = displayText(source)
     return (
       <Box flexDirection="column">
         <Box borderStyle="round" borderDimColor paddingX={1} flexDirection="column">
-          <Code source={displayText(source)} language={label || undefined} />
+          {label.toLowerCase() === 'text'
+            ? <Text color="#99CCFF">{body}</Text>
+            : <Code source={body} language={label} />}
         </Box>
         <Box position="absolute" top={0} left={2} right={2} justifyContent="space-between">
           <Box minWidth={0} flexShrink={1}>
-            <Text dimColor wrap="truncate-end">{` ${label || 'text'} `}</Text>
+            <Text dimColor wrap="truncate-end">{` ${label} `}</Text>
           </Box>
           <Box key="copy-control" flexShrink={0} hover={isCopied ? undefined : { backgroundColor: hover.backgroundColor }}>
             {isCopied

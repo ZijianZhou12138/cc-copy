@@ -28,7 +28,7 @@ test('streaming stays native until the fence closes', async $ => {
   expect(await ui.keepsBeneath()).toBe(true)
   expect(await ui.find(COPY)).toBeUndefined()
   await ui.redraw(block('a\n  b', '').props)
-  expect((await ui.find({ type: 'Code' }))?.props.source).toBe('a\n  b')
+  expect((await ui.find({ type: 'Text', text: 'a\n  b' }))?.props.color).toBe('#99CCFF')
   expect(await ui.find({ type: 'Text', text: ' text ' })).toBeDefined()
   expect((await ui.find(COPY))?.props.label).toBe(' Copy ')
   await ui.unmount()
@@ -41,6 +41,7 @@ test('labeled and unlabeled plain-text boxes copy the prose verbatim', async ($,
   for (const language of ['text', '']) {
     const ui = await $.ui.mount(block(source, language))
     expect(await ui.find({ type: 'Text', text: ' text ' })).toBeDefined()
+    expect((await ui.find({ type: 'Text', text: source }))?.props.color).toBe('#99CCFF')
     await ui.press(COPY)
     expect(await ui.find(COPIED)).toBeDefined()
     await clock.advance(2000)
@@ -60,6 +61,16 @@ test('the clipboard gets exactly the host source, including whitespace and contr
     await ui.unmount()
   }
   expect(writes).toEqual(samples)
+})
+
+test('long plain text keeps its color, whitespace and clipboard contents', async ($, on) => {
+  const source = ('\t 会议安排\n').repeat(2500)
+  const writes = clipboard(on)
+  const ui = await $.ui.mount(block(source, 'text'))
+  expect((await ui.find({ type: 'Text', text: source }))?.props.color).toBe('#99CCFF')
+  await ui.press(COPY)
+  expect(writes).toEqual([source])
+  await ui.unmount()
 })
 
 test('two copy confirmations expire independently at two seconds', async ($, on) => {
