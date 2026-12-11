@@ -10,6 +10,16 @@ claude plugin install cc-copy --marketplace ZijianZhou12138/cc-copy
 
 Start a new Claude Code session (v2.1.332 or later) and ask:
 
-> Draft a Slack message telling my team that Friday’s meeting has moved from 3 PM to 4 PM.
+> Write a short Python function that removes duplicates from a list of strings while keeping their original order. Include one print call that shows it working.
 
-Click **Copy** on the drafted message, then paste it into Slack.
+The Python code block has a **Copy** button in the top-right corner.
+
+![Python code block with the Copy button](docs/images/python.png)
+
+Hover over **Copy** to highlight the button.
+
+![Mouse pointer over the highlighted Copy button](docs/images/python-hover.png)
+
+Click **Copy**. The button changes to **Copied**.
+
+![Python code block showing Copied after a click](docs/images/python-copied.png)
