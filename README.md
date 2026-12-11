@@ -23,3 +23,7 @@ Hover over **Copy** to highlight the button.
 Click **Copy**. The button changes to **Copied**.
 
 ![Python code block showing Copied after a click](docs/images/python-copied.png)
+
+After two seconds, the button changes back to **Copy**.
+
+![The button showing Copy again after two seconds](docs/images/python.png)
