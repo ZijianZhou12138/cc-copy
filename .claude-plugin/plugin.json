@@ -1,0 +1,21 @@
+{
+  "name": "cc-copy",
+  "version": "0.4.0",
+  "description": "Copy code and ready-to-use text from Claude Code terminal replies.",
+  "author": {
+    "name": "cc-copy contributors"
+  },
+  "types": "./types/index.d.ts",
+  "license": "MIT",
+  "userConfig": {
+    "showCopied": {
+      "type": "boolean",
+      "title": "Show copy confirmation",
+      "description": "Show Copied on the block for two seconds after a successful copy.",
+      "default": true
+    }
+  },
+  "engines": {
+    "claude-code": ">=2.1.332"
+  }
+}

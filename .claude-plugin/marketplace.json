@@ -1,0 +1,15 @@
+{
+  "name": "cc-copy-plugins",
+  "owner": {
+    "name": "cc-copy contributors"
+  },
+  "plugins": [
+    {
+      "name": "cc-copy",
+      "source": "./"
+    }
+  ],
+  "metadata": {
+    "description": "The cc-copy terminal code block plugin for Claude Code."
+  }
+}
